@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/duck/duckling.gd" id="1_rfkrh"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vaek1"]
+radius = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4nsv"]
+albedo_color = Color(0.95, 0.85, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_u03vm"]
+material = SubResource("StandardMaterial3D_n4nsv")
+radius = 0.2
+height = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_2bobl"]
+material = SubResource("StandardMaterial3D_n4nsv")
+radius = 0.11
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxo2q"]
+albedo_color = Color(0.95, 0.6, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pvus2"]
+material = SubResource("StandardMaterial3D_xxo2q")
+size = Vector3(0.07, 0.05, 0.1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fg6i2"]
+radius = 2.0
+
+[node name="Duckling" type="CharacterBody3D" unique_id=1185095009]
+collision_layer = 4
+floor_max_angle = 0.87266463
+floor_snap_length = 0.3
+script = ExtResource("1_rfkrh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1780456240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("SphereShape3D_vaek1")
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=697334795]
+
+[node name="Body" type="MeshInstance3D" parent="ModelRoot" unique_id=1817602110]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1.2, 0, 0.22, 0)
+mesh = SubResource("SphereMesh_u03vm")
+
+[node name="Head" type="MeshInstance3D" parent="ModelRoot" unique_id=1144212146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.18)
+mesh = SubResource("SphereMesh_2bobl")
+
+[node name="Beak" type="MeshInstance3D" parent="ModelRoot" unique_id=1863543271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.3)
+mesh = SubResource("BoxMesh_pvus2")
+
+[node name="NoticeArea" type="Area3D" parent="." unique_id=1195171259]
+collision_layer = 0
+collision_mask = 48
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NoticeArea" unique_id=2143036397]
+shape = SubResource("SphereShape3D_fg6i2")
+
+[node name="PeepAudio" type="AudioStreamPlayer3D" parent="." unique_id=749155232]

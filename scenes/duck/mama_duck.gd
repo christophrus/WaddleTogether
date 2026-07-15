@@ -13,6 +13,7 @@ const GRAVITY := 20.0
 
 var camera_rig: Node3D
 var waddle_phase := 0.0
+var trail := DuckTrail.new()
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -31,6 +32,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= GRAVITY * delta
 
 	move_and_slide()
+	trail.record(global_position)
 
 	if dir.length_squared() > 0.001:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
