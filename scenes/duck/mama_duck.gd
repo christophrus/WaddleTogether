@@ -10,8 +10,8 @@ const GRAVITY := 20.0
 
 @onready var model: Node3D = $ModelRoot
 @onready var quack_audio: AudioStreamPlayer3D = $QuackAudio
-@onready var peck_area: Area3D = $PeckArea
-@onready var eat_particles: GPUParticles3D = $EatParticles
+@onready var peck_area: Area3D = $ModelRoot/PeckArea
+@onready var eat_particles: GPUParticles3D = $ModelRoot/EatParticles
 @onready var eat_audio: AudioStreamPlayer3D = $EatAudio
 
 var camera_rig: Node3D
