@@ -14,6 +14,7 @@ const GRAVITY := 20.0
 @export var wade_depth := 0.35
 
 @onready var model: Node3D = $ModelRoot
+@onready var visual_root: Node3D = $ModelRoot/VisualRoot
 @onready var quack_audio: AudioStreamPlayer3D = $QuackAudio
 @onready var peck_area: Area3D = $ModelRoot/PeckArea
 @onready var eat_particles: GPUParticles3D = $ModelRoot/EatParticles
@@ -117,6 +118,6 @@ func quack() -> void:
 	if quack_audio.stream:
 		quack_audio.play()
 	var tw := create_tween()
-	tw.tween_property(model, "scale", Vector3(1.15, 0.85, 1.15), 0.08)
-	tw.tween_property(model, "scale", Vector3.ONE, 0.15)
+	tw.tween_property(visual_root, "scale", Vector3(1.15, 0.85, 1.15), 0.08)
+	tw.tween_property(visual_root, "scale", Vector3.ONE, 0.15)
 	Events.mama_quacked.emit(global_position)

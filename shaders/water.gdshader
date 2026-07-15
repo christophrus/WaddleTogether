@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, cull_back;
+render_mode blend_mix, cull_disabled;
 
 uniform vec3 shallow_color : source_color = vec3(0.45, 0.8, 0.8);
 uniform vec3 deep_color : source_color = vec3(0.10, 0.35, 0.50);
