@@ -6,29 +6,37 @@
 [ext_resource type="Script" path="res://scenes/duck/mama_duck.gd" id="4_smv1n"]
 [ext_resource type="PackedScene" path="res://scenes/duck/camera_rig.tscn" id="5_ays12"]
 [ext_resource type="Script" path="res://scenes/duck/camera_rig.gd" id="6_3c7vn"]
+[ext_resource type="PackedScene" path="res://scenes/environment/water_body.tscn" id="7_3c7vn"]
+[ext_resource type="Script" path="res://scenes/environment/water_body.gd" id="8_xwd6a"]
+[ext_resource type="PackedScene" path="res://scenes/food/food_spawner_water_plants.tscn" id="9_sag5l"]
+[ext_resource type="Script" path="res://scenes/food/food_spawner.gd" id="10_2p2jg"]
+[ext_resource type="Resource" path="res://resources/food/water_plant.tres" id="11_r1or7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0w3ym"]
+albedo_color = Color(0.4, 0.65, 0.35, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xwd6a"]
 albedo_color = Color(0.4, 0.65, 0.35, 1)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_sag5l"]
-material = SubResource("StandardMaterial3D_xwd6a")
-size = Vector2(40, 40)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_2p2jg"]
-size = Vector3(40, 0.2, 40)
-
 [node name="World" type="Node3D" unique_id=2027850476]
 script = ExtResource("1_yshnf")
 
-[node name="Ground" type="StaticBody3D" parent="." unique_id=706504897]
+[node name="Ground" type="CSGCombiner3D" parent="." unique_id=1282736492]
+use_collision = true
 collision_mask = 0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1869933468]
-mesh = SubResource("PlaneMesh_sag5l")
+[node name="Base" type="CSGBox3D" parent="Ground" unique_id=1420251164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(40, 2, 40)
+material = SubResource("StandardMaterial3D_0w3ym")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=731249926]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-shape = SubResource("BoxShape3D_2p2jg")
+[node name="PondCarve" type="CSGCylinder3D" parent="Ground" unique_id=89820901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, -0.9, -13)
+operation = 2
+radius = 4.5
+height = 1.8
+sides = 24
+cone = true
 
 [node name="HillA" type="CSGSphere3D" parent="." unique_id=763220152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -2.5, -4)
@@ -60,3 +68,12 @@ script = ExtResource("4_smv1n")
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=1396973578 instance=ExtResource("5_ays12")]
 script = ExtResource("6_3c7vn")
+
+[node name="WaterBody" type="Node3D" parent="." unique_id=502709124 instance=ExtResource("7_3c7vn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -13)
+script = ExtResource("8_xwd6a")
+
+[node name="FoodSpawner" type="Node3D" parent="." unique_id=516219504 instance=ExtResource("9_sag5l")]
+script = ExtResource("10_2p2jg")
+food_type = ExtResource("11_r1or7")
+max_active = 3

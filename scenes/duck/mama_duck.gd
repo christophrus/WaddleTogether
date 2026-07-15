@@ -1,22 +1,51 @@
 extends CharacterBody3D
 
+enum MoveMode { WADDLE, SWIM }
+
 const GRAVITY := 20.0
 
 @export var waddle_speed := 3.0
+@export var swim_speed := 2.2
 @export var accel := 10.0
 @export var turn_speed := 8.0
 @export var waddle_amplitude := 0.08
 @export var waddle_frequency := 4.0
+@export var swim_depth := 0.15
+@export var wade_depth := 0.35
 
 @onready var model: Node3D = $ModelRoot
 @onready var quack_audio: AudioStreamPlayer3D = $QuackAudio
 @onready var peck_area: Area3D = $ModelRoot/PeckArea
 @onready var eat_particles: GPUParticles3D = $ModelRoot/EatParticles
 @onready var eat_audio: AudioStreamPlayer3D = $EatAudio
+@onready var splash_audio: AudioStreamPlayer3D = $SplashAudio
+@onready var ground_ray: RayCast3D = $GroundRay
 
 var camera_rig: Node3D
 var waddle_phase := 0.0
 var trail := DuckTrail.new()
+
+var move_mode := MoveMode.WADDLE
+var in_water_area := false
+var water_surface_y := 0.0
+
+func set_water_context(entered: bool, surface_y: float) -> void:
+	in_water_area = entered
+	water_surface_y = surface_y
+
+func _update_move_mode() -> void:
+	var new_mode := MoveMode.WADDLE
+	if in_water_area:
+		if ground_ray.is_colliding():
+			var ground_y: float = ground_ray.get_collision_point().y
+			if water_surface_y - ground_y > wade_depth:
+				new_mode = MoveMode.SWIM
+		else:
+			new_mode = MoveMode.SWIM
+	if new_mode != move_mode:
+		move_mode = new_mode
+		if move_mode == MoveMode.SWIM and splash_audio.stream:
+			splash_audio.play()
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -26,10 +55,14 @@ func _physics_process(delta: float) -> void:
 	dir.y = 0.0
 	dir = dir.normalized() * input.length()
 
-	velocity.x = move_toward(velocity.x, dir.x * waddle_speed, accel * delta)
-	velocity.z = move_toward(velocity.z, dir.z * waddle_speed, accel * delta)
+	_update_move_mode()
+	var speed := swim_speed if move_mode == MoveMode.SWIM else waddle_speed
+	velocity.x = move_toward(velocity.x, dir.x * speed, accel * delta)
+	velocity.z = move_toward(velocity.z, dir.z * speed, accel * delta)
 
-	if is_on_floor():
+	if move_mode == MoveMode.SWIM:
+		velocity.y = ((water_surface_y - swim_depth) - global_position.y) * 6.0
+	elif is_on_floor():
 		velocity.y = -0.1
 	else:
 		velocity.y -= GRAVITY * delta

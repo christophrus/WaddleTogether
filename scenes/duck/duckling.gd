@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 enum State { FOLLOWING, DISTRACTED, FEEDING, LOST, RETURNING }
+enum MoveMode { WADDLE, SWIM }
 
 const GRAVITY := 20.0
 const MOVE_ACCEL := 10.0
@@ -15,6 +16,9 @@ const TURN_SPEED := 8.0
 @export var return_arrive_distance := 2.0
 @export var hear_radius := 15.0
 @export var mama_near_distance := 6.0
+@export var swim_speed_multiplier := 0.75
+@export var swim_depth := 0.1
+@export var wade_depth := 0.3
 
 var mama: CharacterBody3D
 var state: State = State.FOLLOWING
@@ -25,16 +29,44 @@ var distraction_target: Node3D
 var distraction_timer := 0.0
 var peep_accumulator := 0.0
 
+var move_mode := MoveMode.WADDLE
+var in_water_area := false
+var water_surface_y := 0.0
+
 @onready var model: Node3D = $ModelRoot
 @onready var notice_area: Area3D = $NoticeArea
 @onready var peep_audio: AudioStreamPlayer3D = $PeepAudio
+@onready var splash_audio: AudioStreamPlayer3D = $SplashAudio
+@onready var ground_ray: RayCast3D = $GroundRay
 
 func _ready() -> void:
 	Events.mama_quacked.connect(_on_mama_quacked)
 	notice_area.area_entered.connect(_on_notice_area_entered)
 
+func set_water_context(entered: bool, surface_y: float) -> void:
+	in_water_area = entered
+	water_surface_y = surface_y
+
+func _update_move_mode() -> void:
+	var new_mode := MoveMode.WADDLE
+	if in_water_area:
+		if ground_ray.is_colliding():
+			var ground_y: float = ground_ray.get_collision_point().y
+			if water_surface_y - ground_y > wade_depth:
+				new_mode = MoveMode.SWIM
+		else:
+			new_mode = MoveMode.SWIM
+	if new_mode != move_mode:
+		move_mode = new_mode
+		if move_mode == MoveMode.SWIM and splash_audio.stream:
+			splash_audio.play()
+
+func _effective_speed(base_speed_value: float) -> float:
+	return base_speed_value * swim_speed_multiplier if move_mode == MoveMode.SWIM else base_speed_value
+
 func _physics_process(delta: float) -> void:
 	wander_time += delta
+	_update_move_mode()
 	match state:
 		State.FOLLOWING:
 			_process_following(delta)
@@ -47,12 +79,14 @@ func _physics_process(delta: float) -> void:
 		State.FEEDING:
 			pass
 
-	_apply_gravity(delta)
+	_apply_vertical_motion(delta)
 	move_and_slide()
 	_face_velocity(delta)
 
-func _apply_gravity(delta: float) -> void:
-	if is_on_floor():
+func _apply_vertical_motion(delta: float) -> void:
+	if move_mode == MoveMode.SWIM:
+		velocity.y = ((water_surface_y - swim_depth) - global_position.y) * 6.0
+	elif is_on_floor():
 		velocity.y = -0.1
 	else:
 		velocity.y -= GRAVITY * delta
@@ -89,7 +123,7 @@ func _process_following(delta: float) -> void:
 	if not mama:
 		return
 	var target := _sample_offset_target((follow_index + 1) * line_spacing)
-	_move_toward_point(target, base_speed * speed_multiplier * speed_jitter, delta)
+	_move_toward_point(target, _effective_speed(base_speed * speed_multiplier * speed_jitter), delta)
 
 func _on_notice_area_entered(area: Node) -> void:
 	if state != State.FOLLOWING:
@@ -105,7 +139,7 @@ func _start_distraction(point: Node3D) -> void:
 
 func _process_distracted(delta: float) -> void:
 	if distraction_target:
-		_move_toward_point(distraction_target.global_position, base_speed * speed_jitter, delta)
+		_move_toward_point(distraction_target.global_position, _effective_speed(base_speed * speed_jitter), delta)
 	distraction_timer -= delta
 	if global_position.distance_to(mama.global_position) > lost_distance:
 		_become_lost()
@@ -136,7 +170,7 @@ func _on_mama_quacked(pos: Vector3) -> void:
 			state = State.RETURNING
 
 func _process_returning(delta: float) -> void:
-	_move_toward_point(mama.global_position, base_speed * speed_multiplier * speed_jitter, delta)
+	_move_toward_point(mama.global_position, _effective_speed(base_speed * speed_multiplier * speed_jitter), delta)
 	if global_position.distance_to(mama.global_position) <= return_arrive_distance:
 		_rejoin()
 

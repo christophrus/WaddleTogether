@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/environment/water_body.gd" id="1_6xyw7"]
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="2_4oxo7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fi2gb"]
+render_priority = 0
+shader = ExtResource("2_4oxo7")
+shader_parameter/shallow_color = null
+shader_parameter/deep_color = null
+shader_parameter/wave_height = null
+shader_parameter/foam_depth = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3lhog"]
+material = SubResource("ShaderMaterial_fi2gb")
+size = Vector2(7.65, 7.65)
+subdivide_width = 40
+subdivide_depth = 40
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s1guh"]
+size = Vector3(7.65, 2.2, 7.65)
+
+[node name="WaterBody" type="Node3D" unique_id=502709124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -13)
+script = ExtResource("1_6xyw7")
+
+[node name="WaterMesh" type="MeshInstance3D" parent="." unique_id=1153782589]
+mesh = SubResource("PlaneMesh_3lhog")
+
+[node name="SwimArea" type="Area3D" parent="." unique_id=464612153]
+collision_layer = 8
+collision_mask = 6
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SwimArea" unique_id=380552716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+shape = SubResource("BoxShape3D_s1guh")
