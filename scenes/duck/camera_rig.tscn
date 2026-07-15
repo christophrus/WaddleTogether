@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/duck/camera_rig.gd" id="1_5t6tr"]
+
+[node name="CameraRig" type="Node3D" unique_id=1396973578]
+script = ExtResource("1_5t6tr")
+
+[node name="Pitch" type="Node3D" parent="." unique_id=730680635]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Pitch" unique_id=754485641]
+spring_length = 5.0
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="Pitch/SpringArm3D" unique_id=14400608]
+current = true
+fov = 55.0

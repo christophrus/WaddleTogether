@@ -1,52 +1,9 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vom5j"]
-albedo_color = Color(0.4, 0.65, 0.35, 1)
+[ext_resource type="PackedScene" path="res://scenes/main/world.tscn" id="1_iuonh"]
+[ext_resource type="Script" path="res://scenes/main/world.gd" id="2_k2fmo"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_hyk8p"]
-material = SubResource("StandardMaterial3D_vom5j")
-size = Vector2(20, 20)
+[node name="Main" type="Node" unique_id=1101322960]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_iuonh"]
-size = Vector3(20, 0.2, 20)
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pmk6i"]
-sky_top_color = Color(0.45, 0.65, 0.9, 1)
-sky_horizon_color = Color(0.9, 0.75, 0.55, 1)
-ground_bottom_color = Color(0.5, 0.4, 0.3, 1)
-ground_horizon_color = Color(0.9, 0.75, 0.55, 1)
-
-[sub_resource type="Sky" id="Sky_julk8"]
-sky_material = SubResource("ProceduralSkyMaterial_pmk6i")
-
-[sub_resource type="Environment" id="Environment_k2fmo"]
-background_mode = 2
-sky = SubResource("Sky_julk8")
-ssao_enabled = true
-glow_enabled = true
-glow_intensity = 0.4
-
-[node name="Main" type="Node3D" unique_id=1902836873]
-
-[node name="Ground" type="StaticBody3D" parent="." unique_id=160227139]
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=71278285]
-mesh = SubResource("PlaneMesh_hyk8p")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1227465436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-shape = SubResource("BoxShape3D_iuonh")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=883741790]
-transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
-light_color = Color(1, 0.93, 0.82, 1)
-light_energy = 1.1
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1150621081]
-environment = SubResource("Environment_k2fmo")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1610632512]
-transform = Transform3D(1, 0, 0, 0, 0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 6, 9)
-current = true
+[node name="World" type="Node3D" parent="." unique_id=2027850476 instance=ExtResource("1_iuonh")]
+script = ExtResource("2_k2fmo")

@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main/world.gd" id="1_yshnf"]
+[ext_resource type="Environment" path="res://resources/default_env.tres" id="2_1r2wy"]
+[ext_resource type="PackedScene" path="res://scenes/duck/mama_duck.tscn" id="3_7te0o"]
+[ext_resource type="Script" path="res://scenes/duck/mama_duck.gd" id="4_smv1n"]
+[ext_resource type="PackedScene" path="res://scenes/duck/camera_rig.tscn" id="5_ays12"]
+[ext_resource type="Script" path="res://scenes/duck/camera_rig.gd" id="6_3c7vn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xwd6a"]
+albedo_color = Color(0.4, 0.65, 0.35, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sag5l"]
+material = SubResource("StandardMaterial3D_xwd6a")
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2p2jg"]
+size = Vector3(40, 0.2, 40)
+
+[node name="World" type="Node3D" unique_id=2027850476]
+script = ExtResource("1_yshnf")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=706504897]
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1869933468]
+mesh = SubResource("PlaneMesh_sag5l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=731249926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_2p2jg")
+
+[node name="HillA" type="CSGSphere3D" parent="." unique_id=763220152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -2.5, -4)
+use_collision = true
+radius = 4.0
+material = SubResource("StandardMaterial3D_xwd6a")
+
+[node name="HillB" type="CSGSphere3D" parent="." unique_id=867434909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -1.8, 5)
+use_collision = true
+radius = 2.5
+material = SubResource("StandardMaterial3D_xwd6a")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=11000160]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1572485146]
+environment = ExtResource("2_1r2wy")
+
+[node name="MamaDuck" type="CharacterBody3D" parent="." unique_id=1663580861 instance=ExtResource("3_7te0o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 2
+floor_max_angle = 0.87266463
+floor_snap_length = 0.3
+script = ExtResource("4_smv1n")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1396973578 instance=ExtResource("5_ays12")]
+script = ExtResource("6_3c7vn")
