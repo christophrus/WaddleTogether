@@ -10,6 +10,9 @@ const GRAVITY := 20.0
 
 @onready var model: Node3D = $ModelRoot
 @onready var quack_audio: AudioStreamPlayer3D = $QuackAudio
+@onready var peck_area: Area3D = $PeckArea
+@onready var eat_particles: GPUParticles3D = $EatParticles
+@onready var eat_audio: AudioStreamPlayer3D = $EatAudio
 
 var camera_rig: Node3D
 var waddle_phase := 0.0
@@ -50,6 +53,32 @@ func peck() -> void:
 	var tw := create_tween()
 	tw.tween_property(model, "rotation:x", deg_to_rad(-30), 0.15)
 	tw.tween_property(model, "rotation:x", 0.0, 0.25)
+	await get_tree().create_timer(0.15).timeout
+	if not is_inside_tree():
+		return
+	_try_eat()
+
+func _try_eat() -> void:
+	var closest: FoodItem = null
+	var closest_dist := INF
+	for area in peck_area.get_overlapping_areas():
+		if area is FoodItem:
+			var d := global_position.distance_to(area.global_position)
+			if d < closest_dist:
+				closest_dist = d
+				closest = area
+	if not closest:
+		return
+	if closest.food_type:
+		var mat := eat_particles.process_material as ParticleProcessMaterial
+		if mat:
+			mat.color = closest.food_type.particle_color
+		if closest.food_type.eat_sound:
+			eat_audio.stream = closest.food_type.eat_sound
+			eat_audio.pitch_scale = randf_range(0.9, 1.1)
+			eat_audio.play()
+	closest.consume(self)
+	eat_particles.restart()
 
 func quack() -> void:
 	if quack_audio.stream:

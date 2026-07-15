@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FoodType" format=3]
+
+[ext_resource type="Script" path="res://resources/food_type.gd" id="1_prfce"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5dhg"]
+albedo_color = Color(0.6, 0.45, 0.25, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_x57c2"]
+material = SubResource("StandardMaterial3D_h5dhg")
+radius = 0.06
+height = 0.12
+
+[resource]
+script = ExtResource("1_prfce")
+display_name = "Seed"
+mesh = SubResource("SphereMesh_x57c2")
+particle_color = Color(0.9, 0.75, 0.3, 1)

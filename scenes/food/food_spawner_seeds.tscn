@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/food/food_spawner.gd" id="1_rv8eg"]
+[ext_resource type="Resource" path="res://resources/food/seed.tres" id="2_dd3g3"]
+
+[node name="FoodSpawner" type="Node3D" unique_id=936221886]
+script = ExtResource("1_rv8eg")
+food_type = ExtResource("2_dd3g3")
+
+[node name="Slot0" type="Marker3D" parent="." unique_id=909496740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+
+[node name="Slot1" type="Marker3D" parent="." unique_id=258598122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 6)
+
+[node name="Slot2" type="Marker3D" parent="." unique_id=1968727845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -10)
+
+[node name="Slot3" type="Marker3D" parent="." unique_id=1355515293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 10)
+
+[node name="Slot4" type="Marker3D" parent="." unique_id=1481843250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="Slot5" type="Marker3D" parent="." unique_id=76230094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -2)

@@ -2,6 +2,8 @@ extends Node3D
 
 const DUCKLING_SCENE := preload("res://scenes/duck/duckling.tscn")
 const DISTRACTION_SCENE := preload("res://scenes/environment/distraction_point.tscn")
+const BUG_SPAWNER_SCENE := preload("res://scenes/food/food_spawner_bugs.tscn")
+const SEED_SPAWNER_SCENE := preload("res://scenes/food/food_spawner_seeds.tscn")
 const DUCKLING_COUNT := 4
 const DISTRACTION_POSITIONS := [Vector3(3, 0.5, -2), Vector3(-3, 0.5, 2)]
 
@@ -14,6 +16,7 @@ func _ready() -> void:
 	camera_rig.global_position = mama.global_position + Vector3(0, 1.0, 0)
 	_spawn_ducklings()
 	_spawn_distraction_points()
+	_spawn_food()
 
 func _spawn_ducklings() -> void:
 	for i in DUCKLING_COUNT:
@@ -30,3 +33,7 @@ func _spawn_distraction_points() -> void:
 		var point: Area3D = DISTRACTION_SCENE.instantiate()
 		add_child(point)
 		point.global_position = pos
+
+func _spawn_food() -> void:
+	add_child(BUG_SPAWNER_SCENE.instantiate())
+	add_child(SEED_SPAWNER_SCENE.instantiate())

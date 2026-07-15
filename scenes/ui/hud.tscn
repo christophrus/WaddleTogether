@@ -12,3 +12,36 @@ offset_right = 20.0
 offset_bottom = 20.0
 theme_override_font_sizes/font_size = 32
 text = "🐤 4/4"
+
+[node name="FoodLabel" type="Label" parent="." unique_id=756403421]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 20.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 32
+text = "🌾 0/10"
+
+[node name="SessionPanel" type="PanelContainer" parent="." unique_id=2120901765]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -70.0
+offset_right = 180.0
+offset_bottom = 70.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SessionPanel" unique_id=1248142068]
+layout_mode = 2
+
+[node name="MessageLabel" type="Label" parent="SessionPanel/VBoxContainer" unique_id=766145007]
+layout_mode = 2
+text = "Die Familie ist satt und glücklich 🌙"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NextDayButton" type="Button" parent="SessionPanel/VBoxContainer" unique_id=1796947215]
+layout_mode = 2
+text = "Nächster Tag"
