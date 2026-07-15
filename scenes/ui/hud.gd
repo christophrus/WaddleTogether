@@ -30,10 +30,12 @@ func _on_food_eaten(_food_type: FoodType, _eater: Node3D) -> void:
 
 func _on_session_goal_reached() -> void:
 	session_panel.visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _on_next_day_pressed() -> void:
 	GameState.food_collected = 0
 	session_panel.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_update_food_label()
 
 func _update_duckling_label() -> void:
