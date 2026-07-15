@@ -46,7 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func peck() -> void:
 	var tw := create_tween()
-	tw.tween_property(model, "rotation:x", deg_to_rad(30), 0.15)
+	tw.tween_property(model, "rotation:x", deg_to_rad(-30), 0.15)
 	tw.tween_property(model, "rotation:x", 0.0, 0.25)
 
 func quack() -> void:
