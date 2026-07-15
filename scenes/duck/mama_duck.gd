@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if dir.length_squared() > 0.001:
-		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), turn_speed * delta)
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
 
 	waddle_phase += velocity.length() * waddle_frequency * delta
 	model.rotation.z = sin(waddle_phase) * waddle_amplitude
