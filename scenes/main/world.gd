@@ -31,8 +31,10 @@ func _spawn_ducklings() -> void:
 func _spawn_distraction_points() -> void:
 	for pos in DISTRACTION_POSITIONS:
 		var point: Area3D = DISTRACTION_SCENE.instantiate()
+		# Position BEFORE add_child: the point's _ready() anchors its
+		# hover tween to the position it has at that moment.
+		point.position = pos
 		add_child(point)
-		point.global_position = pos
 
 func _spawn_food() -> void:
 	add_child(BUG_SPAWNER_SCENE.instantiate())

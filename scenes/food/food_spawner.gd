@@ -31,8 +31,11 @@ func _spawn_at_random_slot() -> void:
 
 	var item: FoodItem = FOOD_ITEM_SCENE.instantiate()
 	item.food_type = food_type
+	# Set the local position BEFORE add_child: _ready() anchors the idle
+	# bob tween to position.y, so placing afterwards would leave the tween
+	# anchored at y=0 and drag the item down there (e.g. under the water).
+	item.position = to_local(slot.global_position)
 	add_child(item)
-	item.global_position = slot.global_position
 	active_count += 1
 	item.consumed.connect(_on_item_consumed.bind(slot))
 
