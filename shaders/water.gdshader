@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, cull_disabled;
+render_mode blend_mix, cull_back;
 
 uniform vec3 shallow_color : source_color = vec3(0.45, 0.8, 0.8);
 uniform vec3 deep_color : source_color = vec3(0.10, 0.35, 0.50);
@@ -17,6 +17,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (v_dist > pond_radius) {
+		discard;
+	}
 	float depth_t = clamp(v_dist / pond_radius, 0.0, 1.0);
 	vec3 col = mix(deep_color, shallow_color, depth_t);
 	float foam = smoothstep(pond_radius - foam_width, pond_radius, v_dist);
