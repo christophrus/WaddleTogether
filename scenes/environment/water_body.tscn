@@ -27,6 +27,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -13)
 script = ExtResource("1_6xyw7")
 
 [node name="WaterMesh" type="MeshInstance3D" parent="." unique_id=1153782589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 mesh = SubResource("PlaneMesh_6xyw7")
 
 [node name="SwimArea" type="Area3D" parent="." unique_id=464612153]
