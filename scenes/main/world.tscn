@@ -30,13 +30,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 size = Vector3(40, 2, 40)
 material = SubResource("StandardMaterial3D_0w3ym")
 
-[node name="PondCarve" type="CSGCylinder3D" parent="Ground" unique_id=89820901]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, -13, -0.9, -13)
+[node name="PondCarve" type="CSGSphere3D" parent="Ground" unique_id=1272355107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 7.14, -13)
 operation = 2
-radius = 4.5
-height = 1.8
-sides = 24
-cone = true
+radius = 8.44
+radial_segments = 48
+rings = 24
 
 [node name="HillA" type="CSGSphere3D" parent="." unique_id=763220152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -2.5, -4)
