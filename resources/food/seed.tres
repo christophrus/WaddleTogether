@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="FoodType" format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/crunch.res" id="1_h5dhg"]
 [ext_resource type="Script" path="res://resources/food_type.gd" id="1_prfce"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5dhg"]
@@ -14,4 +15,5 @@ height = 0.12
 script = ExtResource("1_prfce")
 display_name = "Seed"
 mesh = SubResource("SphereMesh_x57c2")
+eat_sound = ExtResource("1_h5dhg")
 particle_color = Color(0.9, 0.75, 0.3, 1)

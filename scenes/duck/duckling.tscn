@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/duck/duckling.gd" id="1_rfkrh"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/peep.res" id="2_n4nsv"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/splash.res" id="3_u03vm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_vaek1"]
 radius = 0.22
@@ -61,8 +63,12 @@ monitorable = false
 shape = SubResource("SphereShape3D_fg6i2")
 
 [node name="PeepAudio" type="AudioStreamPlayer3D" parent="." unique_id=749155232]
+stream = ExtResource("2_n4nsv")
 
 [node name="GroundRay" type="RayCast3D" parent="." unique_id=898211733]
 target_position = Vector3(0, -2, 0)
 
 [node name="SplashAudio" type="AudioStreamPlayer3D" parent="." unique_id=2124804488]
+stream = ExtResource("3_u03vm")
+volume_db = -6.0
+pitch_scale = 1.3

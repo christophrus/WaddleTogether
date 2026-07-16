@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/food/food_spawner_water_plants.tscn" id="9_sag5l"]
 [ext_resource type="Script" path="res://scenes/food/food_spawner.gd" id="10_2p2jg"]
 [ext_resource type="Resource" path="res://resources/food/water_plant.tres" id="11_r1or7"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/ambient.res" id="12_sag5l"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music.res" id="13_2p2jg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0w3ym"]
 albedo_color = Color(0.4, 0.65, 0.35, 1)
@@ -76,3 +78,13 @@ script = ExtResource("8_xwd6a")
 script = ExtResource("10_2p2jg")
 food_type = ExtResource("11_r1or7")
 max_active = 3
+
+[node name="AmbientPlayer" type="AudioStreamPlayer" parent="." unique_id=2029624124]
+stream = ExtResource("12_sag5l")
+volume_db = -8.0
+autoplay = true
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1137624330]
+stream = ExtResource("13_2p2jg")
+volume_db = -10.0
+autoplay = true
