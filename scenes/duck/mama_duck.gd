@@ -3,6 +3,8 @@ extends CharacterBody3D
 enum MoveMode { WADDLE, SWIM }
 
 const GRAVITY := 20.0
+const RIPPLE_SCENE := preload("res://scenes/environment/water_ripple.tscn")
+const RIPPLE_INTERVAL := 0.5
 
 @export var waddle_speed := 3.0
 @export var swim_speed := 2.2
@@ -29,6 +31,13 @@ var trail := DuckTrail.new()
 var move_mode := MoveMode.WADDLE
 var in_water_area := false
 var water_surface_y := 0.0
+var ripple_timer := 0.0
+
+func _spawn_ripple() -> void:
+	ripple_timer = RIPPLE_INTERVAL
+	var ripple: Node3D = RIPPLE_SCENE.instantiate()
+	ripple.position = Vector3(global_position.x, water_surface_y + 0.08, global_position.z)
+	get_parent().add_child(ripple)
 
 func set_water_context(entered: bool, surface_y: float) -> void:
 	in_water_area = entered
@@ -63,6 +72,9 @@ func _physics_process(delta: float) -> void:
 
 	if move_mode == MoveMode.SWIM:
 		velocity.y = ((water_surface_y - swim_depth) - global_position.y) * 6.0
+		ripple_timer -= delta
+		if ripple_timer <= 0.0:
+			_spawn_ripple()
 	elif is_on_floor():
 		velocity.y = -0.1
 	else:
