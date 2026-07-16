@@ -18,7 +18,7 @@ const TURN_SPEED := 8.0
 @export var mama_near_distance := 6.0
 @export var swim_speed_multiplier := 0.75
 @export var swim_depth := 0.1
-@export var wade_depth := 0.3
+@export var wade_depth := 0.15
 
 var mama: CharacterBody3D
 var state: State = State.FOLLOWING

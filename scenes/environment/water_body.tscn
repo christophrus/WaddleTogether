@@ -18,9 +18,9 @@ size = Vector2(8.4, 8.4)
 subdivide_width = 40
 subdivide_depth = 40
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_4oxo7"]
-height = 2.2
-radius = 4.2
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6xyw7"]
+height = 2.6
+radius = 4.5
 
 [node name="WaterBody" type="Node3D" unique_id=502709124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -13)
@@ -36,5 +36,5 @@ collision_mask = 6
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SwimArea" unique_id=380552716]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
-shape = SubResource("CylinderShape3D_4oxo7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+shape = SubResource("CylinderShape3D_6xyw7")

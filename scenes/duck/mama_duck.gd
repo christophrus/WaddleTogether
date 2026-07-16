@@ -11,7 +11,7 @@ const GRAVITY := 20.0
 @export var waddle_amplitude := 0.08
 @export var waddle_frequency := 4.0
 @export var swim_depth := 0.15
-@export var wade_depth := 0.35
+@export var wade_depth := 0.15
 
 @onready var model: Node3D = $ModelRoot
 @onready var visual_root: Node3D = $ModelRoot/VisualRoot
