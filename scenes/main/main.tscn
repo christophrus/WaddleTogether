@@ -15,9 +15,6 @@ script = ExtResource("2_k2fmo")
 [node name="HUD" type="CanvasLayer" parent="." unique_id=950146691 instance=ExtResource("3_l3cfh")]
 script = ExtResource("4_6q06x")
 
-[node name="@CanvasLayer@2" type="CanvasLayer" parent="." unique_id=1591801158 instance=ExtResource("3_l3cfh")]
-script = ExtResource("4_6q06x")
-
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=2027376103]
 process_mode = 2
 layer = 10
