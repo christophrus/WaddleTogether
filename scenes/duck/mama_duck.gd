@@ -23,6 +23,8 @@ const RIPPLE_INTERVAL := 0.5
 @onready var eat_audio: AudioStreamPlayer3D = $EatAudio
 @onready var splash_audio: AudioStreamPlayer3D = $SplashAudio
 @onready var ground_ray: RayCast3D = $GroundRay
+@onready var step_audio: AudioStreamPlayer3D = $StepAudio
+@onready var paddle_audio: AudioStreamPlayer3D = $PaddleAudio
 
 var camera_rig: Node3D
 var waddle_phase := 0.0
@@ -32,6 +34,7 @@ var move_mode := MoveMode.WADDLE
 var in_water_area := false
 var water_surface_y := 0.0
 var ripple_timer := 0.0
+var last_step_index := 0
 
 func _spawn_ripple() -> void:
 	ripple_timer = RIPPLE_INTERVAL
@@ -88,6 +91,19 @@ func _physics_process(delta: float) -> void:
 
 	waddle_phase += velocity.length() * waddle_frequency * delta
 	model.rotation.z = sin(waddle_phase) * waddle_amplitude
+	_update_step_sound()
+
+func _update_step_sound() -> void:
+	# waddle_phase only advances while moving, so a half-cycle crossing
+	# doubles as a natural "is actually moving" gate.
+	var idx := int(floor(waddle_phase / PI))
+	if idx == last_step_index:
+		return
+	last_step_index = idx
+	var player := paddle_audio if move_mode == MoveMode.SWIM else step_audio
+	if player.stream:
+		player.pitch_scale = randf_range(0.9, 1.1)
+		player.play()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("peck"):

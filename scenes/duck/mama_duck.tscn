@@ -4,6 +4,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/quack.res" id="2_ndkno"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/crunch.res" id="3_mj1yu"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/splash.res" id="4_p4en8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep.res" id="5_p4en8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/paddle.res" id="6_l78ia"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_08mfp"]
 radius = 0.4
@@ -103,3 +105,9 @@ target_position = Vector3(0, -2, 0)
 
 [node name="SplashAudio" type="AudioStreamPlayer3D" parent="." unique_id=643350333]
 stream = ExtResource("4_p4en8")
+
+[node name="StepAudio" type="AudioStreamPlayer3D" parent="." unique_id=684178850]
+stream = ExtResource("5_p4en8")
+
+[node name="PaddleAudio" type="AudioStreamPlayer3D" parent="." unique_id=1521342398]
+stream = ExtResource("6_l78ia")
