@@ -1,11 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_6q06x"]
 [ext_resource type="PackedScene" path="res://scenes/main/world.tscn" id="1_iuonh"]
 [ext_resource type="Script" path="res://scenes/main/world.gd" id="2_k2fmo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_l3cfh"]
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="4_6q06x"]
 
 [node name="Main" type="Node" unique_id=1101322960]
+script = ExtResource("1_6q06x")
 
 [node name="World" type="Node3D" parent="." unique_id=2027850476 instance=ExtResource("1_iuonh")]
 script = ExtResource("2_k2fmo")
@@ -15,3 +17,41 @@ script = ExtResource("4_6q06x")
 
 [node name="@CanvasLayer@2" type="CanvasLayer" parent="." unique_id=1591801158 instance=ExtResource("3_l3cfh")]
 script = ExtResource("4_6q06x")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=2027376103]
+process_mode = 2
+layer = 10
+visible = false
+
+[node name="Dim" type="ColorRect" parent="PauseMenu" unique_id=908392949]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.08, 0.05, 0.55)
+
+[node name="Center" type="CenterContainer" parent="PauseMenu" unique_id=2141885978]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu/Center" unique_id=431428926]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseMenu/Center/Panel" unique_id=1462043657]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Heading" type="Label" parent="PauseMenu/Center/Panel/VBox" unique_id=247414404]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Pause 🦆"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Center/Panel/VBox" unique_id=456978602]
+layout_mode = 2
+text = "Fortsetzen"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Center/Panel/VBox" unique_id=1227677690]
+layout_mode = 2
+text = "Beenden"

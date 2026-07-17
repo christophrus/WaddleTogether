@@ -17,9 +17,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		_pitch(-event.relative.y * mouse_sensitivity)
-	elif event.is_action_pressed("pause"):
-		var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if captured else Input.MOUSE_MODE_CAPTURED
 
 func _process(delta: float) -> void:
 	var cam_x := Input.get_axis("camera_left", "camera_right")
